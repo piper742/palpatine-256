@@ -1145,7 +1145,7 @@ root.grid_rowconfigure(0, weight=1)
 root.resizable(True, True)
 
 # ugly place to do this but it's gotta be after tk has been initialized
-ICON_IMG = tk.PhotoImage(master=root, file=resource_path("icon.png"))
+ICON_IMG = tk.PhotoImage(master=root, file=resource_path("assets/icon.png"))
 root.iconphoto(True, ICON_IMG)
 
 frame = tk.Frame(root)
