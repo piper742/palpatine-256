@@ -350,7 +350,7 @@ def _grid():
     row = []
     for y in range(cols):
       cell = tk.Label(frame, width=4, height=2, bg="white", relief=tk.SUNKEN, bd=2 )
-      cell.grid(row=x, column=y)
+      cell.grid(row=x, column=y, sticky='nsew')
       cell.bind("<Button-1>", lambda event, ind = (x * cols + y): _grid_sel(ind))
       cell.bind("<Double-1>", lambda event, r=x, c=y: edit_color(r, c))
       if ISWINDOWS == True:
@@ -1138,8 +1138,11 @@ and color editing implementation.
 
 root = tk.Tk()
 root.title("Palpatine 256")
-root.geometry("610x775")
-root.resizable(0,0)
+root.grid_columnconfigure(0, weight=1)
+root.grid_rowconfigure(0, weight=1)
+# Auto size since this is window manager/decoration dependent
+#root.geometry("610x775")
+root.resizable(True, True)
 
 # ugly place to do this but it's gotta be after tk has been initialized
 ICON_IMG = tk.PhotoImage(master=root, file=resource_path("icon.png"))
@@ -1147,6 +1150,12 @@ root.iconphoto(True, ICON_IMG)
 
 frame = tk.Frame(root)
 frame.pack(expand=True)
+
+# Allow proper cell size scaling to ensure we don't cut off
+# the ramp editor
+for cell in range(16):
+    frame.grid_rowconfigure(cell, weight=1)
+    frame.grid_columnconfigure(cell, weight=1)
 
 menu = tk.Menu(root)
 file_menu = tk.Menu(menu, tearoff=0)
